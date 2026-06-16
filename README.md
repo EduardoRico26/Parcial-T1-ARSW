@@ -1,57 +1,10 @@
 # Parcial-T1-ARSW
 
-mvn spring-boot:run
+**Author:** Eduardo Rico Duarte 
 
-POST
+**Course:** Software Architectures (ARSW)
 
-http://localhost:8080/tickets?serviceName=General
-
-GET
-
-http://localhost:8080/tickets/next
-
-cd backend
-
-mvn spring-boot:run
-
-cd client
-
-javac ConcurrentClient.java
-
-java com.eci.client.ConcurrentClient
-
-npm create vite@latest frontend -- --template react
-
-cd frontend
-
-npm install
-
-npm install @stomp/stompjs sockjs-client axios
-
-
-SistemaTurnos/
-│
-├── backend/
-│   ├── pom.xml
-│   └── src/main/java/com/eci/turnos
-│       ├── TurnosApplication.java
-│       ├── controller/
-│       │     └── TicketController.java
-│       ├── service/
-│       │     └── TicketService.java
-│       ├── websocket/
-│       │     ├── WebSocketConfig.java
-│       │     └── TicketEventPublisher.java
-│       └── model/
-│             ├── Ticket.java
-│             └── TicketStatus.java
-│
-├── client/
-│   └── ConcurrentClient.java
-│
-└── frontend/
-    └── React app
-
+**Escuela Colombiana de Ingeniería Julio Garavito**
 
 # Sistema de Turnos en Tiempo Real
 
@@ -98,7 +51,7 @@ La solución está dividida en tres componentes principales:
                     |
                     v
               +-------------+
-              | TicketService |
+              |TicketService|
               +-------------+
                     |
                     v
@@ -162,7 +115,7 @@ Genera un identificador único.
 Ejemplo:
 
 ```
-T-a81f2
+T-a8
 ```
 
 El nuevo ticket queda con estado:
@@ -235,6 +188,12 @@ Ejemplo:
  "status":"CALLED"
 }
 ```
+![alt text](imagenes/EV5.png)
+
+![alt text](imagenes/EV2.png)
+
+
+
 
 ---
 
@@ -307,19 +266,7 @@ Características:
 
 ## Ejecución Cliente Concurrente
 
-Ejemplo:
-
-```
-Solicitudes: 50
-
-Tickets creados: 50
-
-Errores: 0
-
-Tiempo total: 870 ms
-
-Tiempo promedio: 120 ms
-```
+![alt text](imagenes/EV6.png)
 
 Esto permite validar que el backend puede atender múltiples solicitudes concurrentes.
 
@@ -376,11 +323,10 @@ npm run dev
 Ejecutar:
 
 ```bash
-java com.eci.client.ConcurrentClient
+java ConcurrentClient.java
 
 ```
 
-![alt text](imagenes/EV1.png)
 
 
 ---
@@ -441,27 +387,6 @@ REST fue utilizado para operaciones tradicionales como creación de tickets.
 
 WebSocket fue utilizado para comunicación asíncrona porque permite enviar información al cliente inmediatamente cuando ocurre un cambio.
 
----
-
-# Ventajas de la solución
-
-- Actualización en tiempo real.
-- Bajo acoplamiento entre cliente y servidor.
-- Soporta múltiples clientes conectados.
-- Permite crecimiento hacia una arquitectura distribuida.
-
----
-
-# Posibles mejoras futuras
-
-Para una versión productiva se podría agregar:
-
-- Base de datos persistente.
-- Autenticación de usuarios.
-- Separación en microservicios.
-- Redis para manejo distribuido de eventos.
-- Balanceador de carga.
-- Dockerización.
 
 ---
 
@@ -472,5 +397,8 @@ El sistema implementa un modelo distribuido de gestión de turnos donde los usua
 La combinación de Spring Boot, REST y WebSocket permite construir una solución eficiente para sistemas donde la información debe actualizarse en tiempo real.
 
 El cliente concurrente permite validar el comportamiento del sistema bajo múltiples solicitudes simultáneas, demostrando la capacidad del backend para manejar concurrencia.
+
+
+
 
 
