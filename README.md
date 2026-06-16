@@ -268,6 +268,8 @@ Características:
 
 ![alt text](imagenes/EV6.png)
 
+![alt text](imagenes/EV1.png)
+
 Esto permite validar que el backend puede atender múltiples solicitudes concurrentes.
 
 ---
